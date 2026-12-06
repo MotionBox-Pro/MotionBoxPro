@@ -1,6 +1,37 @@
 # MotionBoxPro
 
-Our project aims to create a cheaper, more affordable MoCap system for indie teams using a hybrid approach between markerless and inertial motion capture. Designing our user interface with accessibility and a suite of convenient tools in mind, we hope to lower the requirement of technical understanding to operate our system. Seeking to utilize smartphone cameras, we plan to eliminate the excess costs that come with expensive, industry cameras and studio spaces typically associated with motion capture; we also plan to design easy-to-apply suits (similar to those used in inertial systems) at a much lower price than their industry counterparts.
+**Motion capture from the phones you already own.** Film a performance with two to four phones or cameras, upload the videos, and MotionBoxPro turns them into a 3D skeleton you can check, play on a character and export as a BVH animation file. No markers, no suit and no calibration board.
+
+Live at [motionboxpro.com](https://motionboxpro.com).
+
+## Why
+Studio motion capture needs specialised cameras and a studio; even capture suits cost thousands of dollars. In our user study, beginners found uploading and rendering easy. What they struggled with was filming: where to put the cameras, whether they were in sync, and whether the take worked. MotionBoxPro is built around those questions.
+
+## How it works
+1. **Detect.** Every frame of every video goes through a pose model (Google MediaPipe or RTMPose) to find the performer's joints.
+2. **Sync.** The videos are lined up on a hand clap, or on a chirp sound the site plays, found in the first 10 seconds of each video's sound.
+3. **Calibrate.** The performer is the calibration board: the cameras' positions are worked out from the joints themselves, then scaled by the performer's height.
+4. **Reconstruct.** Joints seen by at least two cameras are triangulated into 3D; short gaps are filled and the motion is smoothed.
+5. **Export.** The skeleton is turned into joint rotations and saved as BVH, with JSON and CSV of the 3D joint positions.
+
+## Features
+- Projects, motions and recordings: upload videos, build a motion from 2 to 4 of them, pick the reference camera.
+- Check videos before rendering: frame rate, length, lens data and where the clap or chirp was found.
+- Render with live progress, cancel, compare versions and keep every version.
+- Capture quality report: calibration error per camera, joints lost or flagged over time, and each camera's 2D view beside the 3D player.
+- Export BVH, JSON and CSV.
+- Playground: play a take on a sample or your own character (.glb, .gltf, .vrm, .fbx), in the browser.
+- Streaming: live preview with the skeleton drawn on each camera, recording and a phone camera by QR code. It runs on a local computer for now, not on the hosted site.
+- Accessibility settings: theme, text size, reduced motion, sound cues and keyboard shortcuts.
+
+## Built with
+Python (Django 5.2, Django REST framework), a Python pipeline (MediaPipe 1.1, RTMPose through rtmlib, OpenCV 5, aniposelib for triangulation and bundle adjustment), React 18 and TypeScript with three.js, PostgreSQL, nginx, gunicorn and uvicorn.
+
+## Team
+Lucas Beers, Cristhian Gutierrez-Cortes, Giancarlo Guevarra, Jeremiah Monteverde, Mark Narciso, Dzmitry Tsitou and Andrew Yang. Senior design project, Department of Computer Science, University of Nevada, Las Vegas (CS 472, fall 2026).
+
+## Status
+A working proof of concept. This repository is the record of the course project; development continues in a private repository.
 
 
 ## Installation Guide
